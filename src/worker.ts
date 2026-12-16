@@ -4,8 +4,10 @@
  * Routes static assets to dist/ (SPA mode).
  */
 
+import { injectPrivacyDocument, isPrivacyPolicyPath } from './privacyPolicyContent';
+
 export interface Env {
-  ASSETS: {
+  ASSETS?: {
     fetch: (request: Request) => Promise<Response>;
   };
   WEBHOOK_URL?: string;
@@ -206,11 +208,102 @@ export default {
       }
     }
 
-    // Default: Forward to Cloudflare Static Asset Handler (dist/ SPA)
-    if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+    // The plain-text health check is only for /health. It used to be the
+    // response for every non-API path when the assets binding was missing,
+    // which is why /PRIVACYPOLICY returned "Medicare Professor Service Active"
+    // while "/" still served index.html (that file matches an asset and is
+    // served before this worker).
+    if (url.pathname === '/health' || url.pathname === '/health/') {
+      return new Response('Medicare Professor Service Active', { status: 200 });
     }
 
-    return new Response('Medicare Professor Service Active', { status: 200 });
+    if (isChecklistPdfPath(url.pathname)) {
+      return serveChecklistPdf(request, env);
+    }
+
+    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
+      return new Response(JSON.stringify({ error: 'Not found' }), {
+        status: 404,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    return serveSpa(request, env);
   },
 };
+
+const CHECKLIST_PDF_PATH = '/turning-65-medicare-checklist.pdf';
+
+function isChecklistPdfPath(pathname: string): boolean {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return normalized.toLowerCase() === CHECKLIST_PDF_PATH;
+}
+
+async function serveChecklistPdf(request: Request, env: Env): Promise<Response> {
+  if (!env.ASSETS) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
+  const assetUrl = new URL(CHECKLIST_PDF_PATH, request.url);
+  const assetResponse = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET' }));
+  const bytes = await assetResponse.arrayBuffer();
+  const signature = new Uint8Array(bytes.slice(0, 5));
+  const isPdf =
+    signature[0] === 0x25 &&
+    signature[1] === 0x50 &&
+    signature[2] === 0x44 &&
+    signature[3] === 0x46 &&
+    signature[4] === 0x2d;
+
+  if (!assetResponse.ok || !isPdf) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
+  return new Response(bytes, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': 'inline; filename="turning-65-medicare-checklist.pdf"',
+      'Content-Length': String(bytes.byteLength),
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'public, max-age=3600',
+    },
+  });
+}
+
+async function serveSpa(request: Request, env: Env): Promise<Response> {
+  if (!env.ASSETS) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
+  const url = new URL(request.url);
+  if (!isPrivacyPolicyPath(url.pathname)) {
+    return env.ASSETS.fetch(request);
+  }
+
+  const indexUrl = new URL('/index.html', url.origin);
+  const indexResponse = await env.ASSETS.fetch(new Request(indexUrl.toString(), { method: 'GET' }));
+  if (!indexResponse.ok) return indexResponse;
+
+  const html = await indexResponse.text();
+  const headers = new Headers(indexResponse.headers);
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('etag');
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  headers.set('Cache-Control', 'no-cache');
+
+  return new Response(injectPrivacyDocument(html), {
+    status: 200,
+    headers,
+  });
+}

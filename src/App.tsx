@@ -1,5 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ActiveTab } from './types';
+import { isPrivacyPolicyPath } from './privacyPolicyContent';
+import { isTermsPath } from './termsContent';
+import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
+import { TermsOfServicePage } from './components/TermsOfServicePage';
 import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Hero } from './components/Hero';
@@ -17,11 +21,37 @@ import { Footer } from './components/Footer';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
+  const [documentPage, setDocumentPage] = useState<'privacy' | 'terms' | null>(() => {
+    if (isPrivacyPolicyPath(window.location.pathname)) return 'privacy';
+    if (isTermsPath(window.location.pathname)) return 'terms';
+    return null;
+  });
+
+  useEffect(() => {
+    const syncPath = () => {
+      if (isPrivacyPolicyPath(window.location.pathname)) setDocumentPage('privacy');
+      else if (isTermsPath(window.location.pathname)) setDocumentPage('terms');
+      else setDocumentPage(null);
+    };
+    window.addEventListener('popstate', syncPath);
+    return () => window.removeEventListener('popstate', syncPath);
+  }, []);
+
+  const navigateToTab = (tab: ActiveTab) => {
+    if (isPrivacyPolicyPath(window.location.pathname) || isTermsPath(window.location.pathname)) {
+      window.history.pushState(null, '', '/');
+      setDocumentPage(null);
+      window.scrollTo(0, 0);
+    }
+    setActiveTab(tab);
+  };
+
   const [isInsuranceModalOpen, setIsInsuranceModalOpen] = useState(false);
   const [isAdvisorModalOpen, setIsAdvisorModalOpen] = useState(false);
   const [isQRCodeModalOpen, setIsQRCodeModalOpen] = useState(false);
   const [isLeadVaultOpen, setIsLeadVaultOpen] = useState(false);
   const [isMobilePreviewMode, setIsMobilePreviewMode] = useState(false);
+  const visibleTab: ActiveTab = documentPage ? 'contact' : activeTab;
 
   return (
     <div className={`min-h-screen bg-slate-100 text-slate-900 font-sans selection:bg-amber-300 selection:text-slate-950 flex flex-col justify-between ${
@@ -30,8 +60,8 @@ export default function App() {
       
       {/* Top Banner & Header */}
       <Header
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        activeTab={visibleTab}
+        setActiveTab={navigateToTab}
         onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
         onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
         onOpenQRCodeModal={() => setIsQRCodeModalOpen(true)}
@@ -42,11 +72,13 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-        
-        {activeTab === 'home' && (
+        {documentPage === 'privacy' ? <PrivacyPolicyPage /> : null}
+        {documentPage === 'terms' ? <TermsOfServicePage /> : null}
+
+        {!documentPage && activeTab === 'home' && (
           <div className="space-y-8 sm:space-y-12">
             <Hero
-              setActiveTab={setActiveTab}
+              setActiveTab={navigateToTab}
               onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
               onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
             />
@@ -58,7 +90,7 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'resources' && (
+        {!documentPage && activeTab === 'resources' && (
           <div className="space-y-8">
             <ResourceHub
               onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
@@ -71,26 +103,26 @@ export default function App() {
           </div>
         )}
 
-        {activeTab === 'plans' && (
+        {!documentPage && activeTab === 'plans' && (
           <PlanFinder
             onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
             onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
           />
         )}
 
-        {activeTab === 'schedule' && (
+        {!documentPage && activeTab === 'schedule' && (
           <Schedule
             onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
           />
         )}
 
-        {activeTab === 'timeline' && (
+        {!documentPage && activeTab === 'timeline' && (
           <TimelineCalculator
             onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
           />
         )}
 
-        {activeTab === 'about' && (
+        {!documentPage && activeTab === 'about' && (
           <AboutPage
             onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
             onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
@@ -101,7 +133,7 @@ export default function App() {
 
       {/* Footer */}
       <Footer
-        setActiveTab={setActiveTab}
+        setActiveTab={navigateToTab}
         onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
         onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
         onOpenQRCodeModal={() => setIsQRCodeModalOpen(true)}
@@ -110,8 +142,8 @@ export default function App() {
 
       {/* Mobile Fixed Bottom Navigation Bar (Resource & Insurance Quick Touch Target) */}
       <MobileBottomNav
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
+        activeTab={visibleTab}
+        setActiveTab={navigateToTab}
         onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
         onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
       />
