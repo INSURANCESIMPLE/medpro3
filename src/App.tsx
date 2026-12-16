@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ActiveTab } from './types';
 import { isPrivacyPolicyPath } from './privacyPolicyContent';
+import { isTermsPath } from './termsContent';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
+import { TermsOfServicePage } from './components/TermsOfServicePage';
 import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Hero } from './components/Hero';
@@ -19,20 +21,26 @@ import { Footer } from './components/Footer';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
-  const [onPrivacyPage, setOnPrivacyPage] = useState(() =>
-    isPrivacyPolicyPath(window.location.pathname)
-  );
+  const [documentPage, setDocumentPage] = useState<'privacy' | 'terms' | null>(() => {
+    if (isPrivacyPolicyPath(window.location.pathname)) return 'privacy';
+    if (isTermsPath(window.location.pathname)) return 'terms';
+    return null;
+  });
 
   useEffect(() => {
-    const syncPath = () => setOnPrivacyPage(isPrivacyPolicyPath(window.location.pathname));
+    const syncPath = () => {
+      if (isPrivacyPolicyPath(window.location.pathname)) setDocumentPage('privacy');
+      else if (isTermsPath(window.location.pathname)) setDocumentPage('terms');
+      else setDocumentPage(null);
+    };
     window.addEventListener('popstate', syncPath);
     return () => window.removeEventListener('popstate', syncPath);
   }, []);
 
   const navigateToTab = (tab: ActiveTab) => {
-    if (isPrivacyPolicyPath(window.location.pathname)) {
+    if (isPrivacyPolicyPath(window.location.pathname) || isTermsPath(window.location.pathname)) {
       window.history.pushState(null, '', '/');
-      setOnPrivacyPage(false);
+      setDocumentPage(null);
       window.scrollTo(0, 0);
     }
     setActiveTab(tab);
@@ -43,7 +51,7 @@ export default function App() {
   const [isQRCodeModalOpen, setIsQRCodeModalOpen] = useState(false);
   const [isLeadVaultOpen, setIsLeadVaultOpen] = useState(false);
   const [isMobilePreviewMode, setIsMobilePreviewMode] = useState(false);
-  const visibleTab: ActiveTab = onPrivacyPage ? 'contact' : activeTab;
+  const visibleTab: ActiveTab = documentPage ? 'contact' : activeTab;
 
   return (
     <div className={`min-h-screen bg-slate-100 text-slate-900 font-sans selection:bg-amber-300 selection:text-slate-950 flex flex-col justify-between ${
@@ -64,11 +72,10 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-        {onPrivacyPage ? (
-          <PrivacyPolicyPage />
-        ) : null}
+        {documentPage === 'privacy' ? <PrivacyPolicyPage /> : null}
+        {documentPage === 'terms' ? <TermsOfServicePage /> : null}
 
-        {!onPrivacyPage && activeTab === 'home' && (
+        {!documentPage && activeTab === 'home' && (
           <div className="space-y-8 sm:space-y-12">
             <Hero
               setActiveTab={navigateToTab}
@@ -83,7 +90,7 @@ export default function App() {
           </div>
         )}
 
-        {!onPrivacyPage && activeTab === 'resources' && (
+        {!documentPage && activeTab === 'resources' && (
           <div className="space-y-8">
             <ResourceHub
               onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
@@ -96,26 +103,26 @@ export default function App() {
           </div>
         )}
 
-        {!onPrivacyPage && activeTab === 'plans' && (
+        {!documentPage && activeTab === 'plans' && (
           <PlanFinder
             onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
             onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
           />
         )}
 
-        {!onPrivacyPage && activeTab === 'schedule' && (
+        {!documentPage && activeTab === 'schedule' && (
           <Schedule
             onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
           />
         )}
 
-        {!onPrivacyPage && activeTab === 'timeline' && (
+        {!documentPage && activeTab === 'timeline' && (
           <TimelineCalculator
             onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
           />
         )}
 
-        {!onPrivacyPage && activeTab === 'about' && (
+        {!documentPage && activeTab === 'about' && (
           <AboutPage
             onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
             onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}

@@ -168,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
             <div className="flex items-center gap-4 flex-wrap">
               <a href="/privacy" className="hover:text-slate-400 cursor-pointer">Privacy Policy</a>
-              <span className="hover:text-slate-400 cursor-pointer">Terms of Service</span>
+              <a href="/terms-of-service" className="hover:text-slate-400 cursor-pointer">Terms of Service</a>
               {onOpenLeadVault && (
                 <button 
                   onClick={onOpenLeadVault} 

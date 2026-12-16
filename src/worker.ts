@@ -217,6 +217,10 @@ export default {
       return new Response('Medicare Professor Service Active', { status: 200 });
     }
 
+    if (isChecklistPdfPath(url.pathname)) {
+      return serveChecklistPdf(request, env);
+    }
+
     if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
       return new Response(JSON.stringify({ error: 'Not found' }), {
         status: 404,
@@ -227,6 +231,51 @@ export default {
     return serveSpa(request, env);
   },
 };
+
+const CHECKLIST_PDF_PATH = '/turning-65-medicare-checklist.pdf';
+
+function isChecklistPdfPath(pathname: string): boolean {
+  const normalized = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return normalized.toLowerCase() === CHECKLIST_PDF_PATH;
+}
+
+async function serveChecklistPdf(request: Request, env: Env): Promise<Response> {
+  if (!env.ASSETS) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
+  const assetUrl = new URL(CHECKLIST_PDF_PATH, request.url);
+  const assetResponse = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: 'GET' }));
+  const bytes = await assetResponse.arrayBuffer();
+  const signature = new Uint8Array(bytes.slice(0, 5));
+  const isPdf =
+    signature[0] === 0x25 &&
+    signature[1] === 0x50 &&
+    signature[2] === 0x44 &&
+    signature[3] === 0x46 &&
+    signature[4] === 0x2d;
+
+  if (!assetResponse.ok || !isPdf) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
+  return new Response(bytes, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': 'inline; filename="turning-65-medicare-checklist.pdf"',
+      'Content-Length': String(bytes.byteLength),
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'public, max-age=3600',
+    },
+  });
+}
 
 async function serveSpa(request: Request, env: Env): Promise<Response> {
   if (!env.ASSETS) {
