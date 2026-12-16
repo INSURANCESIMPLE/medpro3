@@ -167,7 +167,7 @@ export const Footer: React.FC<FooterProps> = ({
               © {new Date().getFullYear()} Medicare Professor & Insurance Simplified. All Rights Reserved.
             </div>
             <div className="flex items-center gap-4 flex-wrap">
-              <span className="hover:text-slate-400 cursor-pointer">Privacy Policy</span>
+              <a href="/privacy" className="hover:text-slate-400 cursor-pointer">Privacy Policy</a>
               <span className="hover:text-slate-400 cursor-pointer">Terms of Service</span>
               {onOpenLeadVault && (
                 <button 

@@ -4,8 +4,10 @@
  * Routes static assets to dist/ (SPA mode).
  */
 
+import { injectPrivacyDocument, isPrivacyPolicyPath } from './privacyPolicyContent';
+
 export interface Env {
-  ASSETS: {
+  ASSETS?: {
     fetch: (request: Request) => Promise<Response>;
   };
   WEBHOOK_URL?: string;
@@ -206,11 +208,53 @@ export default {
       }
     }
 
-    // Default: Forward to Cloudflare Static Asset Handler (dist/ SPA)
-    if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
+    // The plain-text health check is only for /health. It used to be the
+    // response for every non-API path when the assets binding was missing,
+    // which is why /PRIVACYPOLICY returned "Medicare Professor Service Active"
+    // while "/" still served index.html (that file matches an asset and is
+    // served before this worker).
+    if (url.pathname === '/health' || url.pathname === '/health/') {
+      return new Response('Medicare Professor Service Active', { status: 200 });
     }
 
-    return new Response('Medicare Professor Service Active', { status: 200 });
+    if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
+      return new Response(JSON.stringify({ error: 'Not found' }), {
+        status: 404,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    return serveSpa(request, env);
   },
 };
+
+async function serveSpa(request: Request, env: Env): Promise<Response> {
+  if (!env.ASSETS) {
+    return new Response('Not Found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    });
+  }
+
+  const url = new URL(request.url);
+  if (!isPrivacyPolicyPath(url.pathname)) {
+    return env.ASSETS.fetch(request);
+  }
+
+  const indexUrl = new URL('/index.html', url.origin);
+  const indexResponse = await env.ASSETS.fetch(new Request(indexUrl.toString(), { method: 'GET' }));
+  if (!indexResponse.ok) return indexResponse;
+
+  const html = await indexResponse.text();
+  const headers = new Headers(indexResponse.headers);
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('etag');
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  headers.set('Cache-Control', 'no-cache');
+
+  return new Response(injectPrivacyDocument(html), {
+    status: 200,
+    headers,
+  });
+}
