@@ -295,7 +295,7 @@ export const ResourceDownloadModal: React.FC<ResourceDownloadModalProps> = ({
           <div class="advisor-footer">
             <div>
               <div class="advisor-contact">Jason York | Licensed Medicare & Senior Benefits Advisor</div>
-              <div>Phone: (800) 732-7248 | Email: jason@medicare-professor.com</div>
+              <div>Phone: (561) 770-7957 | Email: jason@medicare-professor.com</div>
               <div>Web: www.themedicare-professor.com | Sister Network: www.insurancesimplified.info</div>
             </div>
             <div style="text-align: right;">
