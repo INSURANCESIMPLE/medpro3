@@ -330,7 +330,7 @@ export const HUB_GUIDES: Record<string, HubGuideDefinition> = {
         ]
       }
     ],
-    proTip: 'Save this guide and keep our phone number (800) 732-7248 on your refrigerator. We serve as your dedicated Medicare advocates year-round!',
+    proTip: 'Save this guide and keep our phone number (561) 770-7957 on your refrigerator. We serve as your dedicated Medicare advocates year-round!',
     advisorQuote: '"You spent 40+ years working and earning your Medicare benefits. You deserve clear, honest, unbiased guidance to protect what you have built." — Jason York'
   },
 
@@ -455,7 +455,7 @@ export function downloadGuideAsPdf(guide: HubGuideDefinition, leadInfo?: { fullN
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.5);
-  doc.text('Advisor: Jason York | (800) 732-7248 | jason@medicare-professor.com', margin, 68);
+  doc.text('Advisor: Jason York | (561) 770-7957 | jason@medicare-professor.com', margin, 68);
 
   y = 105;
 
@@ -578,7 +578,7 @@ export function downloadGuideAsPdf(guide: HubGuideDefinition, leadInfo?: { fullN
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(71, 85, 105);
-  doc.text('Advisor: Jason York | Email: jason@medicare-professor.com | Phone: (800) 732-7248', margin, y + 11);
+  doc.text('Advisor: Jason York | Email: jason@medicare-professor.com | Phone: (561) 770-7957', margin, y + 11);
   doc.text('Website: www.themedicare-professor.com | Sister Network: www.insurancesimplified.info', margin, y + 21);
   doc.text('Plan rates are federally regulated. You never pay a penny extra for expert advisory.', margin, y + 31);
 
