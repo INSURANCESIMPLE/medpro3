@@ -7,7 +7,8 @@ import {
   X, 
   ExternalLink, 
   Phone, 
-  BookOpen, 
+  BookOpen,
+  Newspaper,
   Search, 
   Calendar, 
   ShieldCheck, 
@@ -21,6 +22,8 @@ import {
 interface HeaderProps {
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
+  isBlogActive?: boolean;
+  onOpenBlog: () => void;
   onOpenInsuranceModal: () => void;
   onOpenAdvisorModal: () => void;
   onOpenQRCodeModal: () => void;
@@ -33,6 +36,8 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   activeTab,
   setActiveTab,
+  isBlogActive = false,
+  onOpenBlog,
   onOpenInsuranceModal,
   onOpenAdvisorModal,
   onOpenQRCodeModal,
@@ -44,6 +49,12 @@ export const Header: React.FC<HeaderProps> = ({
 
   const handleNavClick = (tab: ActiveTab) => {
     setActiveTab(tab);
+    setMobileMenuOpen(false);
+  };
+
+  const handleBlogClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    onOpenBlog();
     setMobileMenuOpen(false);
   };
 
@@ -70,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({
                   2027 Edition
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium hidden sm:block">
+              <p className="text-[11px] text-slate-500 font-medium hidden 2xl:block">
                 Clear, Unbiased Medicare Guidance & Resource Hub
               </p>
             </div>
@@ -78,9 +89,10 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Desktop Nav Links & Quick Selection Hamburger Menu */}
           <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">
+            <div className="hidden xl:flex items-center gap-1.5">
             <button
               onClick={() => handleNavClick('home')}
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
+              className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors ${
                 activeTab === 'home' 
                   ? 'bg-blue-50 text-blue-700 font-bold' 
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -91,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => handleNavClick('plans')}
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 ${
+              className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                 activeTab === 'plans' 
                   ? 'bg-blue-50 text-blue-700 font-bold' 
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -103,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => handleNavClick('resources')}
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 ${
+              className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                 activeTab === 'resources' 
                   ? 'bg-emerald-50 text-emerald-800 font-bold' 
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -113,9 +125,22 @@ export const Header: React.FC<HeaderProps> = ({
               Resource Hub
             </button>
 
+            <a
+              href="/blog"
+              onClick={handleBlogClick}
+              className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
+                isBlogActive
+                  ? 'bg-blue-50 text-blue-700 font-bold'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`}
+            >
+              <Newspaper className="w-4 h-4 text-blue-600" />
+              Blog
+            </a>
+
             <button
               onClick={() => handleNavClick('schedule')}
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 ${
+              className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                 activeTab === 'schedule' 
                   ? 'bg-blue-600 text-white font-bold shadow-xs' 
                   : 'text-slate-600 hover:text-blue-700 hover:bg-blue-50 font-semibold'
@@ -127,7 +152,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => handleNavClick('timeline')}
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 ${
+              className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                 activeTab === 'timeline' 
                   ? 'bg-blue-50 text-blue-700 font-bold' 
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -139,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               onClick={() => handleNavClick('about')}
-              className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 ${
+              className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
                 activeTab === 'about' 
                   ? 'bg-amber-100 text-amber-900 font-bold' 
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -148,6 +173,7 @@ export const Header: React.FC<HeaderProps> = ({
               <Award className="w-4 h-4 text-amber-600" />
               About & Why Us
             </button>
+            </div>
 
             {/* Quick Page Selection Hamburger Button for Desktop */}
             <button
@@ -194,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Touch & Desktop Quick Page Selection Drawer Panel */}
       {mobileMenuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 sm:px-6 py-5 shadow-2xl animate-in slide-in-from-top-2 duration-200">
+        <div className="border-t border-slate-200 bg-white px-4 sm:px-6 py-5 pb-28 md:pb-5 shadow-2xl animate-in slide-in-from-top-2 duration-200 max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
           <div className="max-w-7xl mx-auto space-y-4">
             
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -287,6 +313,30 @@ export const Header: React.FC<HeaderProps> = ({
                   </p>
                 </div>
               </button>
+
+              {/* Blog */}
+              <a
+                href="/blog"
+                onClick={handleBlogClick}
+                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
+                  isBlogActive
+                    ? 'bg-blue-50/80 border-blue-500/60 ring-2 ring-blue-500/20 shadow-xs'
+                    : 'bg-slate-50 border-slate-200 hover:bg-slate-100/80 hover:border-slate-300'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <Newspaper className="w-5 h-5 text-blue-700" />
+                  <span className="text-[10px] font-black uppercase tracking-wider text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-full">
+                    Articles
+                  </span>
+                </div>
+                <div>
+                  <h4 className="font-extrabold text-sm text-slate-900">Blog</h4>
+                  <p className="text-xs text-slate-500 leading-snug">
+                    Weekly Medicare checkups, costs, and plan comparison guides.
+                  </p>
+                </div>
+              </a>
 
               {/* Schedule Consultation Tab */}
               <button

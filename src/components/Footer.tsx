@@ -5,6 +5,7 @@ import { GraduationCap, ExternalLink, Phone, Mail, ShieldCheck, Heart, QrCode } 
 
 interface FooterProps {
   setActiveTab: (tab: ActiveTab) => void;
+  onOpenBlog: () => void;
   onOpenInsuranceModal: () => void;
   onOpenAdvisorModal: () => void;
   onOpenQRCodeModal?: () => void;
@@ -13,6 +14,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({
   setActiveTab,
+  onOpenBlog,
   onOpenInsuranceModal,
   onOpenAdvisorModal,
   onOpenQRCodeModal,
@@ -76,6 +78,18 @@ export const Footer: React.FC<FooterProps> = ({
                 <button onClick={() => setActiveTab('resources')} className="hover:text-white text-emerald-400 font-bold transition-colors">
                   📚 Resource Hub & Cheatsheets
                 </button>
+              </li>
+              <li>
+                <a
+                  href="/blog"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onOpenBlog();
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Blog
+                </a>
               </li>
               <li>
                 <button onClick={() => setActiveTab('schedule')} className="hover:text-blue-300 font-bold transition-colors flex items-center gap-1 text-blue-200">

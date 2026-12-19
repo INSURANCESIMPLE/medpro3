@@ -1,0 +1,227 @@
+/**
+ * Weekly Medicare blog posts for /blog and /blog/:slug.
+ * Add a new object to BLOG_POSTS to publish the next article.
+ */
+
+export const BLOG_SITE_ORIGIN = 'https://www.themedicare-professor.com';
+
+export const BLOG_PHONE_DISPLAY = '(561) 770-7957';
+export const BLOG_PHONE_TEL = '+15617707957';
+export const BLOG_WEBSITE_DISPLAY = 'www.themedicare-professor.com';
+export const BLOG_WEBSITE_URL = 'https://www.themedicare-professor.com';
+
+/** Verbatim TPMO disclaimer required on Medicare marketing pages. */
+export const BLOG_TPMO_DISCLAIMER =
+  'Jason York is an independent insurance agent with Insurance Made Simple. We do not offer every plan available in your area. Currently we represent 11 organizations which offer 60 products in your area. Please contact Medicare.gov or 1-800-MEDICARE to get information on all of your options. Not affiliated with or endorsed by the U.S. government or the federal Medicare program.';
+
+export const BLOG_INDEX_SEO_TITLE = 'Medicare Blog | The Medicare Professor';
+export const BLOG_INDEX_DESCRIPTION =
+  'Plain-English Medicare articles for Palm Beach County seniors, including yearly plan checkups, enrollment windows, costs, and side-by-side comparisons.';
+
+export type BlogRelatedTab = 'resources' | 'schedule' | 'about';
+
+export type BlogBlock =
+  | { type: 'p'; text: string }
+  | { type: 'h2'; text: string }
+  | { type: 'ul'; items: string[] }
+  | { type: 'table'; headers: [string, string]; rows: Array<[string, string]> }
+  | { type: 'checklist'; heading: string; items: string[] }
+  | { type: 'cta'; heading: string; text: string }
+  | {
+      type: 'related';
+      heading: string;
+      links: Array<{ label: string; tab: BlogRelatedTab } | { label: string; href: string }>;
+    };
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  seoTitle: string;
+  description: string;
+  datePublished: string;
+  dateLabel: string;
+  readTime: string;
+  excerpt: string;
+  imageAlt: string;
+  blocks: BlogBlock[];
+}
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: '2027-medicare-checkup-palm-beach-county',
+    title:
+      '2027 Medicare Checkup for Palm Beach County Seniors: What Changes Every Year (and How to Compare Plans)',
+    seoTitle: '2027 Medicare Checkup for Palm Beach County Seniors',
+    description:
+      "Plans change every year. Here's what Palm Beach County beneficiaries should review for 2027: plan notices, doctors, prescriptions, costs, and IRMAA.",
+    datePublished: '2026-12-19',
+    dateLabel: 'December 19, 2026',
+    readTime: '6 min read',
+    excerpt:
+      'Plans change every year. Here is what Palm Beach County beneficiaries should review for 2027: Annual Notice of Change, doctors, prescriptions, costs, IRMAA, and how to compare options.',
+    imageAlt:
+      '2027 Medicare checkup guide for Palm Beach County seniors from The Medicare Professor',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Every fall, Medicare Advantage and Part D prescription drug plans send members an Annual Notice of Change (ANOC) outlining what will be different in the coming year. Premiums, deductibles, copays, doctor and hospital networks, drug formularies, and extra benefits can all shift from one January to the next, even when the plan name stays the same.',
+      },
+      {
+        type: 'p',
+        text: 'For seniors across West Palm Beach, Boynton Beach, Delray Beach, Palm Beach Gardens, and the rest of Palm Beach County, a short yearly checkup helps make sure a plan still fits. Here is a plain-English guide to what changes, what to review, and how to compare 2027 options side by side.',
+      },
+      { type: 'h2', text: 'Why a Yearly Medicare Checkup Matters' },
+      {
+        type: 'p',
+        text: 'A plan that worked well in 2026 may look different in 2027. Common changes include:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'A higher or lower monthly premium or deductible',
+          'A doctor, specialist, or hospital group leaving (or joining) the network',
+          'A prescription moving to a different cost tier or needing prior authorization',
+          'A preferred pharmacy no longer offering the lowest copays',
+          'Changes to dental, vision, hearing, or over-the-counter allowances',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Doing nothing is a choice too, but it can mean paying more or losing access to a preferred provider without realizing it until a bill arrives.',
+      },
+      { type: 'h2', text: 'Step 1: Read the Annual Notice of Change' },
+      {
+        type: 'p',
+        text: 'The ANOC arrives by mail (or electronically, if chosen) each fall. It summarizes 2027 changes in costs and benefits. A few pages deserve extra attention:',
+      },
+      {
+        type: 'ul',
+        items: [
+          '**Monthly premium and deductibles** for medical and drug coverage',
+          '**Copays and coinsurance** for primary care, specialists, urgent care, and hospital stays',
+          '**Maximum out-of-pocket limit** for Medicare Advantage plans',
+          '**Changes to extra benefits** such as dental, vision, hearing, and fitness',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'If the notice never arrived or was set aside, the plan can send another copy, and Medicare.gov lists plan details as well.',
+      },
+      { type: 'h2', text: 'Step 2: Check Doctors and Hospitals in Palm Beach County' },
+      {
+        type: 'p',
+        text: 'Provider networks are local, and they can change every year. Palm Beach County residents often see several health systems and many independent practices, so it pays to confirm:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Primary care doctors and specialists are still in network for 2027',
+          'Preferred hospitals and outpatient centers remain in network',
+          'Any referral or prior authorization rules have changed',
+          'For Medicare Supplement (Medigap) members, whether any doctor accepts Medicare assignment',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'A quick call to each office, asking specifically about the 2027 plan, is the most reliable check.',
+      },
+      { type: 'h2', text: 'Step 3: Review Prescriptions, Formularies, and Pharmacies' },
+      {
+        type: 'p',
+        text: 'Drug coverage changes are some of the most common, and the most costly when missed.',
+      },
+      {
+        type: 'ul',
+        items: [
+          "Is each medication still on the plan's 2027 formulary (covered drug list)?",
+          'Has any drug moved to a higher tier, or picked up a new prior authorization or quantity limit?',
+          'Is the usual pharmacy still a preferred pharmacy, where copays are often lower?',
+          'Would mail order lower costs for maintenance medications?',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Comparing the same drug list across plans can reveal meaningful differences in yearly costs.',
+      },
+      { type: 'h2', text: 'Step 4: Know the 2027 Medicare Costs' },
+      {
+        type: 'p',
+        text: 'According to the Centers for Medicare & Medicaid Services (CMS), for 2027:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'The **standard Part B premium is $209.40 per month** (up from $202.90 in 2026).',
+          'The **Part B annual deductible is $292** (up from $283 in 2026).',
+          'The **Part A inpatient hospital deductible is $1,776** per benefit period.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Beneficiaries with higher incomes may also pay an Income-Related Monthly Adjustment Amount (IRMAA) on top of the standard Part B and Part D premiums. For 2027, IRMAA begins above **$112,000** in modified adjusted gross income for single filers and above **$224,000** for married couples filing jointly, generally based on the 2025 tax return. IRMAA is based on income from two years earlier, and certain life-changing events, such as retirement or the loss of a spouse, may qualify for an appeal.',
+      },
+      { type: 'h2', text: 'Step 5: Compare 2027 Plans Side by Side' },
+      {
+        type: 'p',
+        text: 'The Annual Enrollment Period runs from **October 15 to December 7** each year, with changes taking effect January 1. That fall window is the main time for a yearly plan review. After January 1, the **Medicare Advantage Open Enrollment Period** runs from **January 1 to March 31**, when a person already enrolled in a Medicare Advantage plan can switch to another Medicare Advantage plan or return to Original Medicare. A side-by-side comparison looks at the full picture, not just the premium:',
+      },
+      {
+        type: 'table',
+        headers: ['What to compare', 'Why it matters'],
+        rows: [
+          ['Monthly premium', 'Only one part of total yearly cost'],
+          ['Deductibles, copays, out-of-pocket max', 'Drives costs when care is needed'],
+          ['Doctor and hospital network', 'Keeps preferred local providers'],
+          ['Drug formulary and pharmacy', 'Affects prescription costs'],
+          ['Extra benefits', 'Dental, vision, hearing, and more'],
+          ['Plan type and travel needs', 'HMO vs. PPO vs. Medicare Supplement'],
+        ],
+      },
+      {
+        type: 'checklist',
+        heading: 'Quick Yearly Review Checklist',
+        items: [
+          'Read the Annual Notice of Change',
+          'Confirm doctors, specialists, and hospitals for 2027',
+          'Check each prescription on the 2027 formulary',
+          'Verify the preferred pharmacy status',
+          'Review premiums, deductibles, and out-of-pocket limits',
+          'Note any income changes that could affect IRMAA',
+          'Compare alternatives during the October 15–December 7 Annual Enrollment Period, or during the January 1–March 31 Medicare Advantage Open Enrollment Period',
+        ],
+      },
+      {
+        type: 'related',
+        heading: 'Helpful Medicare Professor pages',
+        links: [
+          { label: 'Resource Hub and checklist downloads', tab: 'resources' },
+          { label: 'Turning 65 Medicare checklist (PDF)', href: '/turning-65-medicare-checklist.pdf' },
+          { label: 'Schedule a consultation', tab: 'schedule' },
+          { label: 'About The Medicare Professor', tab: 'about' },
+        ],
+      },
+      {
+        type: 'cta',
+        heading: 'Get a Free Side-by-Side 2027 Comparison',
+        text: 'Jason York, The Medicare Professor with Insurance Made Simple, helps Palm Beach County residents review Medicare options in plain English. For a free side-by-side comparison of 2027 plans, visit **www.themedicare-professor.com** or call **(561) 770-7957**.',
+      },
+    ],
+  },
+];
+
+export function getBlogPostBySlug(slug: string): BlogPost | undefined {
+  const normalized = slug.trim().toLowerCase();
+  return BLOG_POSTS.find((post) => post.slug === normalized);
+}
+
+export function blogPostPath(slug: string): string {
+  return `/blog/${slug}`;
+}
+
+export function blogPostCanonicalUrl(slug: string): string {
+  return `${BLOG_SITE_ORIGIN}${blogPostPath(slug)}`;
+}
+
+export function blogIndexCanonicalUrl(): string {
+  return `${BLOG_SITE_ORIGIN}/blog`;
+}
