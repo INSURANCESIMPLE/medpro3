@@ -1,6 +1,7 @@
 import React from 'react';
 import { ActiveTab } from '../types';
 import { INSURANCE_SIMPLIFIED_INFO } from '../data/medicareData';
+import { ZOOM_SCHEDULER_LINK_PROPS } from '../data/scheduling';
 import { GraduationCap, ExternalLink, Phone, Mail, ShieldCheck, Heart, QrCode } from 'lucide-react';
 
 interface FooterProps {
@@ -92,9 +93,12 @@ export const Footer: React.FC<FooterProps> = ({
                 </a>
               </li>
               <li>
-                <button onClick={() => setActiveTab('schedule')} className="hover:text-blue-300 font-bold transition-colors flex items-center gap-1 text-blue-200">
+                <a
+                  {...ZOOM_SCHEDULER_LINK_PROPS}
+                  className="hover:text-blue-300 font-bold transition-colors flex items-center gap-1 text-blue-200"
+                >
                   📅 Schedule Consultation
-                </button>
+                </a>
               </li>
               <li>
                 <button onClick={() => setActiveTab('timeline')} className="hover:text-white transition-colors">

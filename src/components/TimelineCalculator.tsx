@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Calendar, CheckCircle2, AlertCircle, Clock, ArrowRight, ShieldCheck, Phone } from 'lucide-react';
+import { ZOOM_SCHEDULER_LINK_PROPS } from '../data/scheduling';
 
 interface TimelineCalculatorProps {
   onOpenAdvisorModal: () => void;
@@ -154,13 +155,13 @@ export const TimelineCalculator: React.FC<TimelineCalculatorProps> = ({ onOpenAd
             <span>Need help setting up your Social Security or Medicare account? Our advisors guide you step-by-step at $0 cost.</span>
           </div>
 
-          <button
-            onClick={onOpenAdvisorModal}
+          <a
+            {...ZOOM_SCHEDULER_LINK_PROPS}
             className="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl transition-all shadow-xs flex items-center gap-1.5 shrink-0 min-h-[40px]"
           >
             <Phone className="w-3.5 h-3.5" />
             <span>Schedule Guided IEP Walkthrough</span>
-          </button>
+          </a>
         </div>
 
       </div>

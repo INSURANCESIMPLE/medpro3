@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActiveTab } from '../types';
 import { INSURANCE_SIMPLIFIED_INFO, GOOGLE_REVIEW_STATS } from '../data/medicareData';
+import { ZOOM_SCHEDULER_LINK_PROPS } from '../data/scheduling';
 import { TestimonialCarousel } from './TestimonialCarousel';
 import { 
   GraduationCap, 
@@ -66,13 +67,13 @@ export const Hero: React.FC<HeroProps> = ({
               </span>
             </button>
 
-            <button
-              onClick={() => setActiveTab('schedule')}
+            <a
+              {...ZOOM_SCHEDULER_LINK_PROPS}
               className="inline-flex items-center justify-center gap-2 bg-emerald-600/90 hover:bg-emerald-500 text-white border border-emerald-400/40 px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all cursor-pointer min-h-[42px]"
             >
               <Calendar className="w-4 h-4 text-emerald-200" />
               <span>Schedule Online</span>
-            </button>
+            </a>
 
             <div className="inline-flex items-center gap-2 bg-slate-800/80 border border-slate-700 px-3.5 py-2 rounded-full text-xs font-bold text-slate-300 shadow-sm backdrop-blur-md min-h-[42px]">
               <GraduationCap className="w-4 h-4 text-amber-400 shrink-0" />

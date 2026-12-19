@@ -105,6 +105,9 @@ const BlogBlockView: React.FC<{
                 {'href' in link ? (
                   <a
                     href={link.href}
+                    {...(link.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
                     className="text-blue-700 font-bold hover:underline"
                   >
                     {link.label}

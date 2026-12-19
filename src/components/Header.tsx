@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ActiveTab } from '../types';
 import { INSURANCE_SIMPLIFIED_INFO, GOOGLE_REVIEW_STATS } from '../data/medicareData';
+import { ZOOM_SCHEDULER_LINK_PROPS } from '../data/scheduling';
 import { 
   GraduationCap, 
   Menu, 
@@ -138,17 +139,13 @@ export const Header: React.FC<HeaderProps> = ({
               Blog
             </a>
 
-            <button
-              onClick={() => handleNavClick('schedule')}
-              className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 ${
-                activeTab === 'schedule' 
-                  ? 'bg-blue-600 text-white font-bold shadow-xs' 
-                  : 'text-slate-600 hover:text-blue-700 hover:bg-blue-50 font-semibold'
-              }`}
+            <a
+              {...ZOOM_SCHEDULER_LINK_PROPS}
+              className="px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5 text-slate-600 hover:text-blue-700 hover:bg-blue-50"
             >
               <Calendar className="w-4 h-4 text-blue-500" />
               Schedule
-            </button>
+            </a>
 
             <button
               onClick={() => handleNavClick('timeline')}
@@ -339,13 +336,10 @@ export const Header: React.FC<HeaderProps> = ({
               </a>
 
               {/* Schedule Consultation Tab */}
-              <button
-                onClick={() => handleNavClick('schedule')}
-                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between space-y-2 ${
-                  activeTab === 'schedule'
-                    ? 'bg-blue-50/90 border-blue-500/60 ring-2 ring-blue-500/20 shadow-xs'
-                    : 'bg-slate-50 border-slate-200 hover:bg-slate-100/80 hover:border-slate-300'
-                }`}
+              <a
+                {...ZOOM_SCHEDULER_LINK_PROPS}
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between space-y-2 bg-slate-50 border-slate-200 hover:bg-slate-100/80 hover:border-slate-300"
               >
                 <div className="flex items-center justify-between">
                   <Calendar className="w-5 h-5 text-blue-600" />
@@ -356,10 +350,10 @@ export const Header: React.FC<HeaderProps> = ({
                 <div>
                   <h4 className="font-extrabold text-sm text-slate-900">4. Schedule</h4>
                   <p className="text-xs text-slate-500 leading-snug">
-                    Book a free Medicare consultation directly on our calendar.
+                    Book a free Medicare consultation on the Zoom scheduler.
                   </p>
                 </div>
-              </button>
+              </a>
 
               {/* Turning 65 Roadmap */}
               <button

@@ -3,6 +3,8 @@
  * Add a new object to BLOG_POSTS to publish the next article.
  */
 
+import { ZOOM_SCHEDULER_URL } from './scheduling';
+
 export const BLOG_SITE_ORIGIN = 'https://www.themedicare-professor.com';
 
 export const BLOG_PHONE_DISPLAY = '(561) 770-7957';
@@ -18,7 +20,7 @@ export const BLOG_INDEX_SEO_TITLE = 'Medicare Blog | The Medicare Professor';
 export const BLOG_INDEX_DESCRIPTION =
   'Plain-English Medicare articles for Palm Beach County seniors, including yearly plan checkups, enrollment windows, costs, and side-by-side comparisons.';
 
-export type BlogRelatedTab = 'resources' | 'schedule' | 'about';
+export type BlogRelatedTab = 'resources' | 'about';
 
 export type BlogBlock =
   | { type: 'p'; text: string }
@@ -30,7 +32,10 @@ export type BlogBlock =
   | {
       type: 'related';
       heading: string;
-      links: Array<{ label: string; tab: BlogRelatedTab } | { label: string; href: string }>;
+      links: Array<
+        | { label: string; tab: BlogRelatedTab }
+        | { label: string; href: string; external?: boolean }
+      >;
     };
 
 export interface BlogPost {
@@ -196,7 +201,7 @@ export const BLOG_POSTS: BlogPost[] = [
         links: [
           { label: 'Resource Hub and checklist downloads', tab: 'resources' },
           { label: 'Turning 65 Medicare checklist (PDF)', href: '/turning-65-medicare-checklist.pdf' },
-          { label: 'Schedule a consultation', tab: 'schedule' },
+          { label: 'Schedule a consultation', href: ZOOM_SCHEDULER_URL, external: true },
           { label: 'About The Medicare Professor', tab: 'about' },
         ],
       },
