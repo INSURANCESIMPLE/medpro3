@@ -6,6 +6,7 @@
 
 import { injectPrivacyDocument, isPrivacyPolicyPath } from './privacyPolicyContent';
 import { injectBlogDocument, isBlogPath } from './blogContent';
+import { isRobotsPath, isSitemapPath, robotsResponse, sitemapResponse } from './seoFiles';
 
 export interface Env {
   ASSETS?: {
@@ -49,6 +50,21 @@ export default {
     // Handle CORS preflight
     if (request.method === 'OPTIONS') {
       return new Response(null, { headers: corsHeaders });
+    }
+
+    // Serve crawler files from the Worker so SPA asset fallback cannot return
+    // index.html for /sitemap.xml or /robots.txt.
+    if (
+      (request.method === 'GET' || request.method === 'HEAD') &&
+      isSitemapPath(url.pathname)
+    ) {
+      return sitemapResponse(request.method);
+    }
+    if (
+      (request.method === 'GET' || request.method === 'HEAD') &&
+      isRobotsPath(url.pathname)
+    ) {
+      return robotsResponse(request.method);
     }
 
     // 1. GET /api/submissions: Fetch all captured leads (so mobile and desktop share the vault)

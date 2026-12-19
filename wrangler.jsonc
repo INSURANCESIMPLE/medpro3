@@ -21,6 +21,10 @@
       "/PRIVACYPOLICY/",
       "/blog",
       "/blog/*",
+      "/sitemap.xml",
+      "/sitemap.xml/",
+      "/robots.txt",
+      "/robots.txt/",
       "/turning-65-medicare-checklist.pdf"
     ]
   },
