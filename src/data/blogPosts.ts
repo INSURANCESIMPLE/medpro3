@@ -1,6 +1,7 @@
 /**
  * Weekly Medicare blog posts for /blog and /blog/:slug.
  * Add a new object to BLOG_POSTS to publish the next article.
+ * /sitemap.xml is generated from this list, so new posts are included automatically.
  */
 
 import { ZOOM_SCHEDULER_URL } from './scheduling';
