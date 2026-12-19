@@ -1,10 +1,12 @@
 import React from 'react';
 import { ActiveTab } from '../types';
 import { INSURANCE_SIMPLIFIED_INFO } from '../data/medicareData';
+import { ZOOM_SCHEDULER_LINK_PROPS } from '../data/scheduling';
 import { GraduationCap, ExternalLink, Phone, Mail, ShieldCheck, Heart, QrCode } from 'lucide-react';
 
 interface FooterProps {
   setActiveTab: (tab: ActiveTab) => void;
+  onOpenBlog: () => void;
   onOpenInsuranceModal: () => void;
   onOpenAdvisorModal: () => void;
   onOpenQRCodeModal?: () => void;
@@ -13,6 +15,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({
   setActiveTab,
+  onOpenBlog,
   onOpenInsuranceModal,
   onOpenAdvisorModal,
   onOpenQRCodeModal,
@@ -78,9 +81,24 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
               <li>
-                <button onClick={() => setActiveTab('schedule')} className="hover:text-blue-300 font-bold transition-colors flex items-center gap-1 text-blue-200">
+                <a
+                  href="/blog"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onOpenBlog();
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Blog
+                </a>
+              </li>
+              <li>
+                <a
+                  {...ZOOM_SCHEDULER_LINK_PROPS}
+                  className="hover:text-blue-300 font-bold transition-colors flex items-center gap-1 text-blue-200"
+                >
                   📅 Schedule Consultation
-                </button>
+                </a>
               </li>
               <li>
                 <button onClick={() => setActiveTab('timeline')} className="hover:text-white transition-colors">

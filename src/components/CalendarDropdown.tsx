@@ -2,10 +2,10 @@ import React from 'react';
 import '../styles/calendar-dropdown.css';
 
 const CalendarDropdown: React.FC = () => {
-  const zoomLink = 'https://scheduler.zoom.us/Medicare-professor';
+  const zoomLink = 'https://scheduler.zoom.us/medicare-professor';
 
   const handleScheduleClick = () => {
-    window.location.href = zoomLink;
+    window.open(zoomLink, '_blank', 'noopener,noreferrer');
   };
 
   return (

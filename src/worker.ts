@@ -5,6 +5,7 @@
  */
 
 import { injectPrivacyDocument, isPrivacyPolicyPath } from './privacyPolicyContent';
+import { injectBlogDocument, isBlogPath } from './blogContent';
 
 export interface Env {
   ASSETS?: {
@@ -286,7 +287,13 @@ async function serveSpa(request: Request, env: Env): Promise<Response> {
   }
 
   const url = new URL(request.url);
-  if (!isPrivacyPolicyPath(url.pathname)) {
+  const injectDocument = isPrivacyPolicyPath(url.pathname)
+    ? injectPrivacyDocument
+    : isBlogPath(url.pathname)
+      ? (html: string) => injectBlogDocument(html, url.pathname)
+      : null;
+
+  if (!injectDocument) {
     return env.ASSETS.fetch(request);
   }
 
@@ -302,7 +309,7 @@ async function serveSpa(request: Request, env: Env): Promise<Response> {
   headers.set('Content-Type', 'text/html; charset=utf-8');
   headers.set('Cache-Control', 'no-cache');
 
-  return new Response(injectPrivacyDocument(html), {
+  return new Response(injectDocument(html), {
     status: 200,
     headers,
   });

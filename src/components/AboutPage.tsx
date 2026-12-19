@@ -17,6 +17,7 @@ import {
   Users2
 } from 'lucide-react';
 import { GOOGLE_REVIEW_STATS, INSURANCE_SIMPLIFIED_INFO } from '../data/medicareData';
+import { ZOOM_SCHEDULER_LINK_PROPS } from '../data/scheduling';
 
 interface AboutPageProps {
   onOpenAdvisorModal: () => void;
@@ -373,13 +374,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            onClick={onOpenAdvisorModal}
+          <a
+            {...ZOOM_SCHEDULER_LINK_PROPS}
             className="w-full sm:w-auto px-8 py-4 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-xl hover:shadow-2xl transition-all flex items-center justify-center gap-2 cursor-pointer min-h-[44px]"
           >
             <Phone className="w-4 h-4 shrink-0" />
             <span>Schedule Free Call: <span className="whitespace-nowrap font-extrabold">(561) 770-7957</span></span>
-          </button>
+          </a>
         </div>
       </section>
 

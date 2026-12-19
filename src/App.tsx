@@ -2,8 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { ActiveTab } from './types';
 import { isPrivacyPolicyPath } from './privacyPolicyContent';
 import { isTermsPath } from './termsContent';
+import { isBlogPath, parseBlogPath } from './blogContent';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { TermsOfServicePage } from './components/TermsOfServicePage';
+import { BlogIndexPage } from './components/BlogIndexPage';
+import { BlogPostPage } from './components/BlogPostPage';
+import type { BlogRelatedTab } from './data/blogPosts';
 import { Header } from './components/Header';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { Hero } from './components/Hero';
@@ -19,31 +23,61 @@ import { QRCodeModal } from './components/QRCodeModal';
 import { AdvisorLeadVaultModal } from './components/AdvisorLeadVaultModal';
 import { Footer } from './components/Footer';
 
+type DocumentPage =
+  | { kind: 'privacy' }
+  | { kind: 'terms' }
+  | { kind: 'blog' }
+  | { kind: 'blog-post'; slug: string }
+  | { kind: 'blog-missing'; slug: string };
+
+function readDocumentPage(pathname: string): DocumentPage | null {
+  if (isPrivacyPolicyPath(pathname)) return { kind: 'privacy' };
+  if (isTermsPath(pathname)) return { kind: 'terms' };
+  const blogRoute = parseBlogPath(pathname);
+  if (!blogRoute) return null;
+  if (blogRoute.kind === 'index') return { kind: 'blog' };
+  if (blogRoute.kind === 'post') return { kind: 'blog-post', slug: blogRoute.slug };
+  return { kind: 'blog-missing', slug: blogRoute.slug };
+}
+
+function isStandalonePath(pathname: string): boolean {
+  return isPrivacyPolicyPath(pathname) || isTermsPath(pathname) || isBlogPath(pathname);
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('home');
-  const [documentPage, setDocumentPage] = useState<'privacy' | 'terms' | null>(() => {
-    if (isPrivacyPolicyPath(window.location.pathname)) return 'privacy';
-    if (isTermsPath(window.location.pathname)) return 'terms';
-    return null;
-  });
+  const [documentPage, setDocumentPage] = useState<DocumentPage | null>(() =>
+    readDocumentPage(window.location.pathname)
+  );
 
   useEffect(() => {
     const syncPath = () => {
-      if (isPrivacyPolicyPath(window.location.pathname)) setDocumentPage('privacy');
-      else if (isTermsPath(window.location.pathname)) setDocumentPage('terms');
-      else setDocumentPage(null);
+      setDocumentPage(readDocumentPage(window.location.pathname));
     };
     window.addEventListener('popstate', syncPath);
     return () => window.removeEventListener('popstate', syncPath);
   }, []);
 
   const navigateToTab = (tab: ActiveTab) => {
-    if (isPrivacyPolicyPath(window.location.pathname) || isTermsPath(window.location.pathname)) {
+    if (isStandalonePath(window.location.pathname)) {
       window.history.pushState(null, '', '/');
       setDocumentPage(null);
       window.scrollTo(0, 0);
     }
     setActiveTab(tab);
+  };
+
+  const navigateToBlog = (slug?: string) => {
+    const path = slug ? `/blog/${slug}` : '/blog';
+    if (window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+    }
+    setDocumentPage(readDocumentPage(path));
+    window.scrollTo(0, 0);
+  };
+
+  const navigateFromBlogToTab = (tab: BlogRelatedTab) => {
+    navigateToTab(tab);
   };
 
   const [isInsuranceModalOpen, setIsInsuranceModalOpen] = useState(false);
@@ -52,6 +86,7 @@ export default function App() {
   const [isLeadVaultOpen, setIsLeadVaultOpen] = useState(false);
   const [isMobilePreviewMode, setIsMobilePreviewMode] = useState(false);
   const visibleTab: ActiveTab = documentPage ? 'contact' : activeTab;
+  const isBlogActive = documentPage?.kind === 'blog' || documentPage?.kind === 'blog-post' || documentPage?.kind === 'blog-missing';
 
   return (
     <div className={`min-h-screen bg-slate-100 text-slate-900 font-sans selection:bg-amber-300 selection:text-slate-950 flex flex-col justify-between ${
@@ -62,6 +97,8 @@ export default function App() {
       <Header
         activeTab={visibleTab}
         setActiveTab={navigateToTab}
+        isBlogActive={isBlogActive}
+        onOpenBlog={() => navigateToBlog()}
         onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
         onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
         onOpenQRCodeModal={() => setIsQRCodeModalOpen(true)}
@@ -71,9 +108,19 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
-        {documentPage === 'privacy' ? <PrivacyPolicyPage /> : null}
-        {documentPage === 'terms' ? <TermsOfServicePage /> : null}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-24 md:pb-10">
+        {documentPage?.kind === 'privacy' ? <PrivacyPolicyPage /> : null}
+        {documentPage?.kind === 'terms' ? <TermsOfServicePage /> : null}
+        {documentPage?.kind === 'blog' ? (
+          <BlogIndexPage onOpenPost={(slug) => navigateToBlog(slug)} />
+        ) : null}
+        {documentPage?.kind === 'blog-post' || documentPage?.kind === 'blog-missing' ? (
+          <BlogPostPage
+            slug={documentPage.slug}
+            onBackToBlog={() => navigateToBlog()}
+            onNavigateTab={navigateFromBlogToTab}
+          />
+        ) : null}
 
         {!documentPage && activeTab === 'home' && (
           <div className="space-y-8 sm:space-y-12">
@@ -134,6 +181,7 @@ export default function App() {
       {/* Footer */}
       <Footer
         setActiveTab={navigateToTab}
+        onOpenBlog={() => navigateToBlog()}
         onOpenInsuranceModal={() => setIsInsuranceModalOpen(true)}
         onOpenAdvisorModal={() => setIsAdvisorModalOpen(true)}
         onOpenQRCodeModal={() => setIsQRCodeModalOpen(true)}
