@@ -204,7 +204,7 @@ async function startServer() {
             `Jason York\n` +
             `Licensed Medicare & Senior Benefits Advisor\n` +
             `The Medicare Professor (Insurance Made Simple)\n` +
-            `Phone: (800) 732-7248\n` +
+            `Phone: (561) 770-7957\n` +
             `Email: ${ADVISOR_EMAIL}\n` +
             `Website: https://www.themedicare-professor.com\n` +
             `Sister Site: https://www.insurancesimplified.info`,

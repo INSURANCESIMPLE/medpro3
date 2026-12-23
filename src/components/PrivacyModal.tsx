@@ -107,7 +107,7 @@ export const PrivacyModal: React.FC = () => {
               {`If you have questions about this Privacy Policy or how your information is handled, contact us at:
 Medicare Professor
 Email: support@medicare-professor.com
-Support phone: 561-408-4068
+Support phone: (561) 770-7957
 Website: www.medicare-professor.com
 https://www.medicare-professor.com/terms-of-service`}
             </p>
