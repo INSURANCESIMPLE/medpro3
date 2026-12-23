@@ -5,6 +5,7 @@
  */
 
 import { ZOOM_SCHEDULER_URL } from './scheduling';
+import { TURNING_65_CHECKLIST_RESOURCE_TITLE } from '../utils/pdfGuideGenerators';
 
 export const BLOG_SITE_ORIGIN = 'https://www.themedicare-professor.com';
 
@@ -36,6 +37,7 @@ export type BlogBlock =
       links: Array<
         | { label: string; tab: BlogRelatedTab }
         | { label: string; href: string; external?: boolean }
+        | { label: string; resourceTitle: string }
       >;
     };
 
@@ -148,7 +150,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Helpful Medicare Professor pages',
         links: [
           { label: 'Resource Hub and checklist downloads', tab: 'resources' },
-          { label: 'Turning 65 Medicare checklist (PDF)', href: '/turning-65-medicare-checklist.pdf' },
+          { label: 'Turning 65 Medicare checklist', resourceTitle: TURNING_65_CHECKLIST_RESOURCE_TITLE },
           { label: 'Schedule a consultation', href: ZOOM_SCHEDULER_URL, external: true },
           { label: 'About The Medicare Professor', tab: 'about' },
         ],
@@ -308,7 +310,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Helpful Medicare Professor pages',
         links: [
           { label: 'Resource Hub and checklist downloads', tab: 'resources' },
-          { label: 'Turning 65 Medicare checklist (PDF)', href: '/turning-65-medicare-checklist.pdf' },
+          { label: 'Turning 65 Medicare checklist', resourceTitle: TURNING_65_CHECKLIST_RESOURCE_TITLE },
           { label: 'Schedule a consultation', href: ZOOM_SCHEDULER_URL, external: true },
           { label: 'About The Medicare Professor', tab: 'about' },
         ],

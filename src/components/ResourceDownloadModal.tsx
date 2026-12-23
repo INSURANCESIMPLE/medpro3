@@ -21,7 +21,10 @@ import {
   HUB_GUIDES, 
   HubGuideDefinition, 
   getGuideByTitleOrId, 
-  downloadGuideAsPdf 
+  downloadGuideAsPdf,
+  isTurning65ChecklistGuide,
+  TURNING_65_CHECKLIST_GUIDE_ID,
+  TURNING_65_CHECKLIST_PDF_PATH,
 } from '../utils/pdfGuideGenerators';
 import { submitLeadNotification, ADVISOR_NOTIFICATION_EMAIL } from '../services/leadService';
 
@@ -111,6 +114,11 @@ export const ResourceDownloadModal: React.FC<ResourceDownloadModalProps> = ({
   };
 
   const handlePrintGuide = () => {
+    if (isTurning65ChecklistGuide(currentGuide)) {
+      window.open(TURNING_65_CHECKLIST_PDF_PATH, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     // Generate clean printable window with the full guide document
     const printWindow = window.open('', '_blank', 'width=900,height=800');
     if (!printWindow) {
@@ -567,11 +575,17 @@ export const ResourceDownloadModal: React.FC<ResourceDownloadModalProps> = ({
                     onChange={(e) => setSelectedGuideId(e.target.value)}
                     className="w-full pl-3 pr-8 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 appearance-none"
                   >
-                    {Object.values(HUB_GUIDES).map((guide) => (
-                      <option key={guide.id} value={guide.id}>
-                        {guide.shortTitle} ({guide.category})
-                      </option>
-                    ))}
+                    {Object.values(HUB_GUIDES)
+                      .filter(
+                        (guide) =>
+                          guide.id !== TURNING_65_CHECKLIST_GUIDE_ID ||
+                          guide.id === selectedGuideId
+                      )
+                      .map((guide) => (
+                        <option key={guide.id} value={guide.id}>
+                          {guide.shortTitle} ({guide.category})
+                        </option>
+                      ))}
                   </select>
                   <ChevronDown className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>

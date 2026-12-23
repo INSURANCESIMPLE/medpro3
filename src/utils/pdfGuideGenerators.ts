@@ -19,6 +19,10 @@ export interface HubGuideDefinition {
   advisorQuote: string;
 }
 
+export const TURNING_65_CHECKLIST_RESOURCE_TITLE = 'Turning 65 Medicare Checklist';
+export const TURNING_65_CHECKLIST_PDF_PATH = '/turning-65-medicare-checklist.pdf';
+export const TURNING_65_CHECKLIST_GUIDE_ID = 'turning-65-checklist';
+
 export const HUB_GUIDES: Record<string, HubGuideDefinition> = {
   '100-percent-tactic': {
     id: '100-percent-tactic',
@@ -367,6 +371,42 @@ export const HUB_GUIDES: Record<string, HubGuideDefinition> = {
     ],
     proTip: 'Visit www.insurancesimplified.info or ask Jason York during your Medicare review to explore bundled options.',
     advisorQuote: '"Comprehensive retirement security means protecting both your health with Medicare and your family\'s legacy with life and retirement tools." — Jason York'
+  },
+
+  'turning-65-checklist': {
+    id: 'turning-65-checklist',
+    title: 'Your Turning 65 Medicare Checklist',
+    shortTitle: 'Turning 65 Medicare Checklist',
+    category: 'Checklist',
+    subtitle: 'What to do, and when, in the months before and after your 65th birthday',
+    readTime: '10-page guide',
+    description:
+      'Plain-English Turning 65 checklist covering the 7-month sign-up window, Parts A–D, Medigap vs. Advantage, late penalties, and Florida notes.',
+    highlights: [
+      'Month-by-month timeline before and after your 65th birthday',
+      'The 7-month Initial Enrollment Period explained',
+      'How to avoid lifelong Part B and Part D late penalties',
+      'Florida Medigap open enrollment notes',
+    ],
+    sections: [
+      {
+        heading: 'What the checklist covers',
+        items: [
+          'Your month-by-month timeline',
+          'The 7-month sign-up window, explained',
+          'Medicare Parts A, B, C and D in plain words',
+          'Medigap vs. Medicare Advantage at a glance',
+          'How to avoid lifelong late penalties',
+          'How to sign up through Social Security',
+          'Questions to ask before you choose',
+          'Notes for Florida residents',
+        ],
+      },
+    ],
+    proTip:
+      'Apply during the first three months of your Initial Enrollment Period if you want coverage to start on the first day of your 65th birthday month.',
+    advisorQuote:
+      '"A simple checklist keeps Turning 65 from turning into a stack of missed deadlines. Get the dates right first, then compare plans." — Jason York, Medicare Professor',
   }
 };
 
@@ -377,7 +417,14 @@ export function getGuideByTitleOrId(identifier: string | null | undefined): HubG
   if (!identifier) return HUB_GUIDES['parts-cheatsheet'];
 
   const lower = identifier.toLowerCase();
-  
+
+  if (
+    lower.includes('turning-65-checklist') ||
+    lower.includes('turning 65 medicare checklist') ||
+    (lower.includes('checklist') && lower.includes('turning 65'))
+  ) {
+    return HUB_GUIDES[TURNING_65_CHECKLIST_GUIDE_ID];
+  }
   if (lower.includes('100%') || lower.includes('tactic') || lower.includes('dental') || lower.includes('zero gap')) {
     return HUB_GUIDES['100-percent-tactic'];
   }
@@ -411,10 +458,29 @@ export function getGuideByTitleOrId(identifier: string | null | undefined): HubG
   return HUB_GUIDES['parts-cheatsheet'];
 }
 
+export function isTurning65ChecklistGuide(guide: HubGuideDefinition | null | undefined): boolean {
+  return guide?.id === TURNING_65_CHECKLIST_GUIDE_ID;
+}
+
+export function downloadTurning65ChecklistPdf(): void {
+  const link = document.createElement('a');
+  link.href = TURNING_65_CHECKLIST_PDF_PATH;
+  link.download = 'turning-65-medicare-checklist.pdf';
+  link.rel = 'noopener';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
 /**
  * Generate a genuine binary PDF using jsPDF
  */
 export function downloadGuideAsPdf(guide: HubGuideDefinition, leadInfo?: { fullName?: string; email?: string; phone?: string; zipCode?: string }) {
+  if (isTurning65ChecklistGuide(guide)) {
+    downloadTurning65ChecklistPdf();
+    return;
+  }
+
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'pt',
