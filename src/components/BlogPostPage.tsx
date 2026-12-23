@@ -26,12 +26,14 @@ interface BlogPostPageProps {
   slug: string;
   onBackToBlog: () => void;
   onNavigateTab: (tab: BlogRelatedTab) => void;
+  onOpenResourceDownload: (resourceTitle: string) => void;
 }
 
 const BlogBlockView: React.FC<{
   block: BlogBlock;
   onNavigateTab: (tab: BlogRelatedTab) => void;
-}> = ({ block, onNavigateTab }) => {
+  onOpenResourceDownload: (resourceTitle: string) => void;
+}> = ({ block, onNavigateTab, onOpenResourceDownload }) => {
   switch (block.type) {
     case 'p':
       return <p>{renderBlogInline(block.text)}</p>;
@@ -102,7 +104,15 @@ const BlogBlockView: React.FC<{
           <ul className="space-y-2">
             {block.links.map((link) => (
               <li key={link.label}>
-                {'href' in link ? (
+                {'resourceTitle' in link ? (
+                  <button
+                    type="button"
+                    onClick={() => onOpenResourceDownload(link.resourceTitle)}
+                    className="text-blue-700 font-bold hover:underline cursor-pointer"
+                  >
+                    {link.label}
+                  </button>
+                ) : 'href' in link ? (
                   <a
                     href={link.href}
                     {...(link.external
@@ -160,6 +170,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
   slug,
   onBackToBlog,
   onNavigateTab,
+  onOpenResourceDownload,
 }) => {
   const post = getBlogPostBySlug(slug);
   const meta = getBlogDocumentMeta(`/blog/${slug}`);
@@ -230,6 +241,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
               key={`${block.type}-${index}`}
               block={block}
               onNavigateTab={onNavigateTab}
+              onOpenResourceDownload={onOpenResourceDownload}
             />
           ))}
 

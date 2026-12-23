@@ -21,6 +21,7 @@ import { InsuranceSimplifiedModal } from './components/InsuranceSimplifiedModal'
 import { AdvisorModal } from './components/AdvisorModal';
 import { QRCodeModal } from './components/QRCodeModal';
 import { AdvisorLeadVaultModal } from './components/AdvisorLeadVaultModal';
+import { ResourceDownloadModal } from './components/ResourceDownloadModal';
 import { Footer } from './components/Footer';
 
 type DocumentPage =
@@ -49,6 +50,7 @@ export default function App() {
   const [documentPage, setDocumentPage] = useState<DocumentPage | null>(() =>
     readDocumentPage(window.location.pathname)
   );
+  const [blogDownloadResourceTitle, setBlogDownloadResourceTitle] = useState<string | null>(null);
 
   useEffect(() => {
     const syncPath = () => {
@@ -64,6 +66,7 @@ export default function App() {
       setDocumentPage(null);
       window.scrollTo(0, 0);
     }
+    setBlogDownloadResourceTitle(null);
     setActiveTab(tab);
   };
 
@@ -73,6 +76,7 @@ export default function App() {
       window.history.pushState(null, '', path);
     }
     setDocumentPage(readDocumentPage(path));
+    setBlogDownloadResourceTitle(null);
     window.scrollTo(0, 0);
   };
 
@@ -119,6 +123,7 @@ export default function App() {
             slug={documentPage.slug}
             onBackToBlog={() => navigateToBlog()}
             onNavigateTab={navigateFromBlogToTab}
+            onOpenResourceDownload={(resourceTitle) => setBlogDownloadResourceTitle(resourceTitle)}
           />
         ) : null}
 
@@ -219,6 +224,13 @@ export default function App() {
       <AdvisorLeadVaultModal
         isOpen={isLeadVaultOpen}
         onClose={() => setIsLeadVaultOpen(false)}
+      />
+
+      {/* Gated checklist / guide download from blog CTAs */}
+      <ResourceDownloadModal
+        isOpen={blogDownloadResourceTitle !== null}
+        resourceTitle={blogDownloadResourceTitle}
+        onClose={() => setBlogDownloadResourceTitle(null)}
       />
 
     </div>
