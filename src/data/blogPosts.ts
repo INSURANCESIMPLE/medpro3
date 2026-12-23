@@ -28,7 +28,7 @@ export type BlogBlock =
   | { type: 'p'; text: string }
   | { type: 'h2'; text: string }
   | { type: 'ul'; items: string[] }
-  | { type: 'table'; headers: [string, string]; rows: Array<[string, string]> }
+  | { type: 'table'; headers: string[]; rows: string[][] }
   | { type: 'checklist'; heading: string; items: string[] }
   | { type: 'cta'; heading: string; text: string }
   | {
@@ -55,6 +55,175 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: '2027-medicare-advantage-open-enrollment-palm-beach-county',
+    title:
+      '2027 Medicare Advantage Open Enrollment in Palm Beach County: What Beneficiaries Can and Cannot Change (January 1–March 31)',
+    seoTitle: '2027 Medicare Advantage Open Enrollment | Palm Beach County',
+    description:
+      'Already in a Medicare Advantage plan? Learn what Palm Beach County beneficiaries can and cannot change Jan 1–Mar 31, 2027, and when changes start.',
+    datePublished: '2026-12-23',
+    dateLabel: 'December 23, 2026',
+    readTime: '6 min read',
+    excerpt:
+      'Already enrolled in a Medicare Advantage plan? Here is who can use the January 1–March 31 Medicare Advantage Open Enrollment Period, the one change it allows, and what it does not allow.',
+    imageAlt:
+      '2027 Medicare Advantage Open Enrollment guide for Palm Beach County beneficiaries from The Medicare Professor',
+    blocks: [
+      {
+        type: 'p',
+        text: 'The fall Medicare Open Enrollment Period ended on December 7, and 2027 coverage begins on January 1. For many Palm Beach County beneficiaries, the first doctor visits, prescription refills, and plan statements of the new year are when the real-world details of a 2027 plan start to show. A specialist may have left the network, a preferred pharmacy may charge more, or a copay may look different than expected.',
+      },
+      {
+        type: 'p',
+        text: 'For beneficiaries who are already enrolled in a Medicare Advantage plan, there is a second window early in the year: the Medicare Advantage Open Enrollment Period, which runs from January 1 through March 31. It is useful, but it is narrower than the fall window, and the rules are easy to misunderstand. This guide explains, in plain English, who can use it, the one change it allows, what it does not allow, and a few details worth checking before making a switch.',
+      },
+      { type: 'h2', text: 'Medicare Advantage Open Enrollment vs. Fall Open Enrollment' },
+      {
+        type: 'p',
+        text: 'These two periods are often confused, yet they work very differently.',
+      },
+      {
+        type: 'table',
+        headers: [
+          'Feature',
+          'Fall Open Enrollment (Oct 15–Dec 7)',
+          'Medicare Advantage Open Enrollment (Jan 1–Mar 31)',
+        ],
+        rows: [
+          ['Who can use it', 'Everyone with Medicare', 'Only beneficiaries already in a Medicare Advantage plan'],
+          ['Number of changes', 'Multiple changes allowed before the deadline', 'Only one change per year'],
+          [
+            'When the change starts',
+            'January 1 of the next year',
+            'The first day of the month after the plan receives the request',
+          ],
+          ['Original Medicare to Medicare Advantage', 'Allowed', 'Not allowed'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'In short, the January-to-March window is a chance to adjust a Medicare Advantage choice that is not working out, not a second fall Open Enrollment.',
+      },
+      { type: 'h2', text: 'Who Qualifies for the January 1–March 31 Window' },
+      {
+        type: 'p',
+        text: 'According to Medicare.gov, the Medicare Advantage Open Enrollment Period is available only to beneficiaries who are already in a Medicare Advantage plan. That includes Medicare Advantage plans with prescription drug coverage and plans without it.',
+      },
+      {
+        type: 'p',
+        text: "Beneficiaries with Original Medicare (Part A and Part B), whether or not they also have a Medicare Supplement plan or a standalone Part D drug plan, cannot use this window to make changes. For those households, the next broad opportunity to change plans is generally the fall Open Enrollment Period, unless a Special Enrollment Period applies because of a specific life situation, such as moving outside a plan's service area.",
+      },
+      { type: 'h2', text: 'The One Change Allowed' },
+      {
+        type: 'p',
+        text: 'Medicare allows only one change each year during this period. For an eligible Medicare Advantage member, that one change can be either:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Switch to a different Medicare Advantage plan, with or without drug coverage; or',
+          'Drop the Medicare Advantage plan and return to Original Medicare. Beneficiaries who take this route can also join a separate Medicare Part D drug plan.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'When a beneficiary returns to Original Medicare and joins a standalone drug plan, there is no need to separately contact the Medicare Advantage plan to leave it. Medicare disenrolls the member from the Medicare Advantage plan automatically once the drug plan enrollment goes through.',
+      },
+      { type: 'h2', text: 'What This Window Does Not Allow' },
+      {
+        type: 'p',
+        text: 'Beneficiaries with Original Medicare cannot use the January 1–March 31 period to:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Switch from Original Medicare to a Medicare Advantage plan',
+          'Join a Medicare drug plan',
+          'Switch from one Medicare drug plan to another',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'This is one of the most common points of confusion in January, especially among residents who hear "open enrollment" and assume any kind of change is possible.',
+      },
+      { type: 'h2', text: 'When a Change Takes Effect' },
+      {
+        type: 'p',
+        text: 'Unlike the fall window, where changes start on January 1, a change made during the Medicare Advantage Open Enrollment Period takes effect on the first day of the month after the plan receives the request:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'A request received in January starts February 1',
+          'A request received in February starts March 1',
+          'A request received in March starts April 1',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Because only one change is allowed, it helps to review the details carefully before submitting a request rather than switching quickly and discovering a new problem a month later.',
+      },
+      { type: 'h2', text: 'Before Switching: A Few Details Worth Checking' },
+      {
+        type: 'p',
+        text: '**Doctors and hospitals.** Confirm that preferred physicians, specialists, and hospital systems, such as Baptist Health, Cleveland Clinic, or HCA Florida facilities, are in network for the plan being considered for 2027.',
+      },
+      {
+        type: 'p',
+        text: "**Prescriptions and pharmacies.** Check that each medication is on the new plan's 2027 formulary and compare costs at the preferred pharmacy. For 2027, Medicare.gov notes that no Medicare drug plan may have a deductible higher than $700, and yearly out-of-pocket spending on covered Part D drugs is capped at $2,400, after which covered drugs cost nothing for the rest of the calendar year.",
+      },
+      {
+        type: 'p',
+        text: "**Out-of-pocket costs.** Look beyond the monthly premium at copays, coinsurance, and the plan's maximum out-of-pocket limit. For context, the standard 2027 Medicare Part B premium is $209.40 per month, and the 2027 Part B deductible is $292.",
+      },
+      {
+        type: 'p',
+        text: '**Medicare Supplement (Medigap) availability.** Returning to Original Medicare does not automatically guarantee the ability to buy a Medigap policy without health questions. Outside of certain guaranteed-issue situations, Medigap insurers may use medical underwriting. One important exception: beneficiaries who joined a Medicare Advantage plan for the first time may have a trial right to buy a Medigap policy if they return to Original Medicare within 12 months of joining. Checking Medigap eligibility before leaving a Medicare Advantage plan can prevent an unwelcome surprise.',
+      },
+      {
+        type: 'p',
+        text: '**Seasonal residents.** Palm Beach County is home to many residents who spend part of the year in another state. It is worth confirming how a plan handles care outside its service area and whether urgent or emergency care is covered while away.',
+      },
+      {
+        type: 'checklist',
+        heading: 'January-to-March Review Checklist',
+        items: [
+          'Confirm current enrollment is in a Medicare Advantage plan (the window does not apply to Original Medicare)',
+          'Review January plan statements, Explanation of Benefits notices, and pharmacy receipts',
+          'Check doctors, specialists, and hospitals in the network for 2027',
+          'Verify prescriptions on the 2027 formulary and preferred pharmacy pricing',
+          'Compare premiums, copays, and out-of-pocket maximums',
+          'If considering Original Medicare, check Medicare Supplement eligibility and any trial rights first',
+          'Remember: only one change is allowed, and it starts the first of the following month',
+        ],
+      },
+      { type: 'h2', text: 'Local Help for Palm Beach County Beneficiaries' },
+      {
+        type: 'p',
+        text: 'Early-year Medicare decisions can feel rushed, especially when only one change is allowed. As an independent Medicare broker, Jason York, The Medicare Professor with Insurance Made Simple, helps beneficiaries across West Palm Beach, Boynton Beach, Delray Beach, Palm Beach Gardens, and all of Palm Beach County compare 2027 Medicare Advantage and Original Medicare options side by side in plain English, at no extra cost.',
+      },
+      {
+        type: 'p',
+        text: 'To review whether a January-to-March change makes sense, visit **www.themedicare-professor.com**, book a time at https://scheduler.zoom.us/medicare-professor, or call Jason York at **(561) 770-7957** for a free, no-obligation consultation.',
+      },
+      {
+        type: 'related',
+        heading: 'Helpful Medicare Professor pages',
+        links: [
+          { label: 'Resource Hub and checklist downloads', tab: 'resources' },
+          { label: 'Turning 65 Medicare checklist', resourceTitle: TURNING_65_CHECKLIST_RESOURCE_TITLE },
+          { label: 'Schedule a consultation', href: ZOOM_SCHEDULER_URL, external: true },
+          { label: 'About The Medicare Professor', tab: 'about' },
+        ],
+      },
+      {
+        type: 'cta',
+        heading: 'Review a January-to-March Medicare Change',
+        text: 'To review whether a January-to-March change makes sense, visit **www.themedicare-professor.com** or call Jason York at **(561) 770-7957** for a free, no-obligation consultation.',
+      },
+    ],
+  },
   {
     slug: 'turning-65-medicare-timeline-working-past-65-palm-beach-county',
     title:
