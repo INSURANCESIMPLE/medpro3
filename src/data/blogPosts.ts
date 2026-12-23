@@ -54,6 +54,113 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'turning-65-medicare-timeline-working-past-65-palm-beach-county',
+    title:
+      'Turning 65 in Palm Beach County: The Medicare Timeline and Working Past 65 Guide',
+    seoTitle: 'Turning 65 Medicare Timeline & Working Past 65 | Palm Beach',
+    description:
+      'Approaching 65 in Palm Beach County? Learn the 7-month Medicare enrollment timeline, the 20-employee rule, HSA timing, and local plan options in Boynton & Delray.',
+    datePublished: '2026-12-21',
+    dateLabel: 'December 21, 2026',
+    readTime: '5 min read',
+    excerpt:
+      'Approaching 65 in Palm Beach County? Learn the 7-month Medicare enrollment timeline, the 20-employee rule, HSA timing, and local plan options in Boynton and Delray.',
+    imageAlt:
+      'Turning 65 Medicare enrollment timeline guide for Palm Beach County residents from The Medicare Professor',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Turning 65 is a milestone that brings plenty of celebration—and a surprising stack of mailers. For residents across Boynton Beach, Delray Beach, West Palm Beach, and Palm Beach Gardens, sorting through Medicare enrollment rules before that 65th birthday can prevent costly lifetime penalties and unexpected gaps in medical coverage.',
+      },
+      {
+        type: 'p',
+        text: 'Understanding the enrollment calendar—and how Medicare coordinates with an employer health plan—makes the entire transition far simpler.',
+      },
+      { type: 'h2', text: 'The 7-Month Initial Enrollment Period (IEP)' },
+      {
+        type: 'p',
+        text: 'Medicare does not use a single enrollment date for everyone. Instead, each person gets a seven-month **Initial Enrollment Period (IEP)** tied to their 65th birthday month:',
+      },
+      {
+        type: 'ul',
+        items: [
+          '**3 months before** the 65th birthday month',
+          '**The birthday month** itself',
+          '**3 months after** the 65th birthday month',
+        ],
+      },
+      {
+        type: 'p',
+        text: '(One helpful detail: when a birthday falls on the very first day of a month, Medicare treats the birthday as occurring in the previous month, shifting the entire seven-month window one month earlier.)',
+      },
+      {
+        type: 'p',
+        text: 'Enrolling during the first three months of the window ensures coverage starts on the first day of the 65th birthday month. Waiting until the birthday month or later can still work, and coverage generally begins the first day of the month after signing up. Missing the seven-month window without qualifying employer coverage, however, can mean waiting for the General Enrollment Period (January 1 through March 31) and facing permanent late-enrollment penalties.',
+      },
+      { type: 'h2', text: 'Working Past 65: The 20-Employee Rule' },
+      {
+        type: 'p',
+        text: "Many Palm Beach County professionals and part-time workers stay employed past 65 or remain covered under a working spouse's group health plan. Whether enrolling in Medicare Part B right away is necessary depends largely on the size of the employer:",
+      },
+      {
+        type: 'ul',
+        items: [
+          '**20 or more employees:** The employer group plan is generally **primary**, and Medicare is secondary. In this situation, many people delay Medicare Part B (and its monthly premium) without penalty while actively covered through current employment. When that job or group coverage eventually ends, an **8-month Special Enrollment Period** opens to enroll in Part B penalty-free.',
+          '**Fewer than 20 employees:** Medicare is generally **primary**, and the small-group plan pays second. Skipping Part B at 65 under a small employer plan can leave major medical claims unpaid and trigger late penalties down the road.',
+        ],
+      },
+      {
+        type: 'p',
+        text: "COBRA and retiree health plans do **not** count as active-employment coverage for delaying Part B. Confirming creditable drug coverage with the employer's HR department each year is equally important to avoid a Part D penalty later.",
+      },
+      { type: 'h2', text: 'Watch Out for the HSA 6-Month Rule' },
+      {
+        type: 'p',
+        text: 'Anyone contributing to a Health Savings Account (HSA) through a high-deductible employer plan should pay close attention to timing. Once enrolled in any part of Medicare—including premium-free Part A—IRS rules prohibit new HSA contributions.',
+      },
+      {
+        type: 'p',
+        text: 'Because enrolling in Medicare Part A after age 65 can apply retroactively up to six months (though never earlier than the 65th birthday month), workers planning to delay Medicare typically stop HSA contributions **at least six months before** applying for Medicare or Social Security benefits to avoid excess-contribution tax penalties.',
+      },
+      { type: 'h2', text: 'Comparing Coverage Options Once Parts A and B Are Set' },
+      {
+        type: 'p',
+        text: 'Original Medicare (Part A for hospital care and Part B for outpatient medical care) leaves out prescription drug coverage and does not cap annual out-of-pocket spending. Once Parts A and B are in place, Palm Beach County beneficiaries generally compare two main paths:',
+      },
+      {
+        type: 'ul',
+        items: [
+          '**Original Medicare + a Medicare Supplement (Medigap) plan + a standalone Part D drug plan:** Popular with residents who want predictable out-of-pocket costs, freedom to see any doctor or hospital nationwide that accepts Medicare, and flexibility for seasonal travel outside Florida.',
+          '**Medicare Advantage (Part C):** An all-in-one plan offered by private insurers that bundles Parts A and B—and usually Part D—often with local Palm Beach County provider networks and extra benefits like dental, vision, or hearing allowances.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Neither option is automatically "best" for every household. The right fit depends on preferred local doctors and hospital systems—such as Baptist Health, Cleveland Clinic, or HCA Florida facilities—along with prescription formularies and travel habits.',
+      },
+      { type: 'h2', text: 'Get Local, Unbiased Guidance in Palm Beach County' },
+      {
+        type: 'p',
+        text: 'Sorting through enrollment windows, employer HR letters, and plan comparisons does not have to feel overwhelming. Working with an independent local broker allows residents across Boynton Beach, Delray Beach, West Palm Beach, Palm Beach Gardens, and all of Palm Beach County to compare multiple Medicare carriers side by side at no extra cost.',
+      },
+      {
+        type: 'related',
+        heading: 'Helpful Medicare Professor pages',
+        links: [
+          { label: 'Resource Hub and checklist downloads', tab: 'resources' },
+          { label: 'Turning 65 Medicare checklist (PDF)', href: '/turning-65-medicare-checklist.pdf' },
+          { label: 'Schedule a consultation', href: ZOOM_SCHEDULER_URL, external: true },
+          { label: 'About The Medicare Professor', tab: 'about' },
+        ],
+      },
+      {
+        type: 'cta',
+        heading: 'Review a Personalized Turning 65 Timeline',
+        text: 'To review a personalized Turning 65 timeline or compare local Medicare plans, visit **www.themedicare-professor.com** or call Jason York at **(561) 770-7957** for a free, no-obligation consultation.',
+      },
+    ],
+  },
+  {
     slug: '2027-medicare-checkup-palm-beach-county',
     title:
       '2027 Medicare Checkup for Palm Beach County Seniors: What Changes Every Year (and How to Compare Plans)',
