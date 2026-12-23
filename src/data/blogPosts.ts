@@ -148,7 +148,6 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: 'Helpful Medicare Professor pages',
         links: [
           { label: 'Resource Hub and checklist downloads', tab: 'resources' },
-          { label: 'Turning 65 Medicare checklist (PDF)', href: '/turning-65-medicare-checklist.pdf' },
           { label: 'Schedule a consultation', href: ZOOM_SCHEDULER_URL, external: true },
           { label: 'About The Medicare Professor', tab: 'about' },
         ],
