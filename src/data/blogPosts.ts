@@ -56,6 +56,123 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'medicare-snowbirds-travel-coverage-palm-beach-county',
+    title:
+      'Snowbirds and Travelers in Palm Beach County: How Medicare Coverage Works Away From Home',
+    seoTitle: 'Medicare for Snowbirds & Travelers | Palm Beach County',
+    description:
+      'How Original Medicare, Medigap, Medicare Advantage, and Part D work out of state and overseas, plus a pre-trip checklist for Palm Beach County snowbirds.',
+    datePublished: '2026-12-31',
+    dateLabel: 'December 31, 2026',
+    readTime: '4 min read',
+    excerpt:
+      'Palm Beach County snowbirds and travelers often ask whether Medicare coverage follows them away from home, and the answer depends on how Original Medicare, Medigap, Medicare Advantage, and Part D are set up.',
+    imageAlt:
+      'Medicare travel and snowbird coverage guide for Palm Beach County residents from The Medicare Professor',
+    blocks: [
+      {
+        type: 'p',
+        text: 'Every winter, Delray Beach, Palm Beach Gardens, and the rest of Palm Beach County welcome thousands of seasonal residents. Many split the year between Florida and a home up north, and many full-time residents love to travel once the holidays wind down. One question comes up again and again in our office: Does Medicare coverage follow along when the suitcase comes out?',
+      },
+      {
+        type: 'p',
+        text: 'The answer depends on how the coverage is set up. Here is a plain-English look at how each piece of Medicare works across state lines and overseas, plus a short checklist to review before the next trip.',
+      },
+      { type: 'h2', text: 'Original Medicare: Nationwide, With a Few Gaps' },
+      {
+        type: 'p',
+        text: 'Original Medicare (Part A and Part B) works with any doctor or hospital in the United States that accepts Medicare. That makes it one of the most travel-friendly ways to receive Medicare benefits. A beneficiary can see a specialist in Palm Beach Gardens in January and a doctor in Ohio or New York in July without worrying about networks.',
+      },
+      {
+        type: 'p',
+        text: 'The gaps are financial. Original Medicare does not cap out-of-pocket costs, and Part B generally pays 80% of approved amounts after the deductible. Original Medicare also generally does not cover care outside the United States, apart from a few narrow exceptions.',
+      },
+      { type: 'h2', text: 'Medigap (Medicare Supplement): Pairing Well With Travel' },
+      {
+        type: 'p',
+        text: 'Medicare Supplement plans are designed to help pay the costs Original Medicare leaves behind, such as coinsurance and deductibles. Because Medigap works alongside Original Medicare, it follows the beneficiary to any Medicare-accepting provider in the country.',
+      },
+      {
+        type: 'p',
+        text: 'Several standardized Medigap plans, including Plan G and Plan N, also include a **foreign travel emergency benefit**. That benefit helps pay for emergency care during the first 60 days of a trip outside the U.S., after a $250 deductible, at 80% up to a $50,000 lifetime limit. It is not a substitute for a full travel medical policy, but it is a helpful safety net for cruises and international vacations.',
+      },
+      { type: 'h2', text: 'Medicare Advantage: Know the Network Before Leaving' },
+      {
+        type: 'p',
+        text: 'Medicare Advantage (Part C) plans are offered by private companies and usually use provider networks tied to a service area, such as Palm Beach County.',
+      },
+      {
+        type: 'ul',
+        items: [
+          '**HMO plans** generally require in-network care, except for emergencies, urgent care, and out-of-area dialysis.',
+          '**PPO plans** usually allow out-of-network care, often at a higher cost share.',
+          '**Some plans offer travel or visitor programs** that extend certain benefits to another region for part of the year.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Emergency and urgently needed care are covered anywhere in the U.S. under Medicare Advantage. Routine checkups, scheduled procedures, and ongoing specialist visits are a different story, so it is worth confirming how a plan handles care in a second home state before heading north for the summer.',
+      },
+      { type: 'h2', text: 'Part D Prescription Drug Coverage on the Road' },
+      {
+        type: 'p',
+        text: 'Prescription drug plans and the drug coverage inside Medicare Advantage plans rely on pharmacy networks. A few tips for seasonal travelers:',
+      },
+      {
+        type: 'ul',
+        items: [
+          '**Check whether the plan uses a national pharmacy network** so prescriptions can be filled in both states.',
+          '**Ask about mail-order options** that can ship a 90-day supply to a seasonal address.',
+          '**Ask about vacation supply overrides** before a long trip.',
+        ],
+      },
+      { type: 'h2', text: 'Splitting Time Between Two States: The Residency Question' },
+      {
+        type: 'p',
+        text: "Medicare Advantage and Part D plans are tied to a permanent address. Moving permanently out of a plan's service area typically opens a Special Enrollment Period to choose new coverage. Spending part of the year elsewhere is different: plans may disenroll members who stay outside the service area for an extended period, often more than six months. Seasonal residents should decide which home is the primary residence and choose coverage that matches it.",
+      },
+      { type: 'h2', text: 'Pre-Trip Medicare Checklist' },
+      {
+        type: 'p',
+        text: 'Before packing for the season, review:',
+      },
+      {
+        type: 'ul',
+        items: [
+          'Which doctors and hospitals in the second home state accept the current coverage?',
+          'Does the plan include a travel or visitor benefit?',
+          'Can prescriptions be filled at pharmacies in both locations?',
+          'Is there foreign travel emergency coverage for cruises or international trips?',
+          'Is the permanent address on file correct with Medicare and the plan?',
+        ],
+      },
+      { type: 'h2', text: 'Local Help for Palm Beach County Snowbirds and Travelers' },
+      {
+        type: 'p',
+        text: 'Insurance Made Simple is an independent agency serving Delray Beach, Palm Beach Gardens, West Palm Beach, Boynton Beach, and all of Palm Beach County. We compare Original Medicare with Medigap, Medicare Advantage, and Part D options side by side, with a focus on how each one fits a travel-heavy lifestyle. There is no cost for our help.',
+      },
+      {
+        type: 'p',
+        text: '**Schedule a free, no-obligation Medicare travel review at www.themedicare-professor.com or call (561) 770-7957.**',
+      },
+      {
+        type: 'related',
+        heading: 'Helpful Medicare Professor pages',
+        links: [
+          { label: 'Resource Hub and checklist downloads', tab: 'resources' },
+          { label: 'Turning 65 Medicare checklist', resourceTitle: TURNING_65_CHECKLIST_RESOURCE_TITLE },
+          { label: 'Schedule a consultation', href: ZOOM_SCHEDULER_URL, external: true },
+          { label: 'About The Medicare Professor', tab: 'about' },
+        ],
+      },
+      {
+        type: 'cta',
+        heading: 'Schedule a Free Medicare Travel Review',
+        text: 'Schedule a free, no-obligation Medicare travel review at **www.themedicare-professor.com** or call **(561) 770-7957**.',
+      },
+    ],
+  },
+  {
     slug: '2027-medicare-advantage-open-enrollment-palm-beach-county',
     title:
       '2027 Medicare Advantage Open Enrollment in Palm Beach County: What Beneficiaries Can and Cannot Change (January 1–March 31)',
